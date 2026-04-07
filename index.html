@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c10" />
+  <title>40 Westt Service Coach</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar glass">
+      <div>
+        <div class="eyebrow">40 Westt Montréal</div>
+        <h1>Service Coach</h1>
+      </div>
+      <button id="quick-search-btn" class="ghost-btn" aria-label="Open search">Search</button>
+    </header>
+
+    <main id="main">
+      <section class="view active" data-view="dashboard">
+        <div class="hero glass">
+          <div>
+            <p class="kicker">High-end steakhouse training</p>
+            <h2>Build floor confidence, sharper recommendations, and higher check averages.</h2>
+            <p class="muted">Menu-driven. Mobile-first. Built around the live public 40 Westt à la carte structure.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><span id="menu-item-count">0</span><small>menu items</small></div>
+            <div class="stat"><span id="completed-drills">0</span><small>drills completed</small></div>
+            <div class="stat"><span id="last-confidence">—</span><small>last confidence</small></div>
+          </div>
+        </div>
+
+        <div class="study-focus glass" id="study-focus"></div>
+
+        <div class="module-grid" id="dashboard-modules"></div>
+
+        <div class="two-col">
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Today’s Study Focus</h3>
+            </div>
+            <div id="today-focus-cards" class="stack"></div>
+          </div>
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Recent Shift Debriefs</h3>
+            </div>
+            <div id="recent-debriefs" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="menu">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Full Menu Manual</p>
+            <h2>Category-separated study system</h2>
+          </div>
+          <input id="menu-filter" class="search-input" placeholder="Filter menu cards..." />
+        </div>
+        <div id="menu-manual" class="accordion-list"></div>
+      </section>
+
+      <section class="view" data-view="steaks">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Steak Mastery</p>
+            <h2>Sell the right cut to the right guest</h2>
+          </div>
+        </div>
+        <div id="steak-cards" class="card-grid"></div>
+      </section>
+
+      <section class="view" data-view="pairings">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Pairing Lab</p>
+            <h2>Work in style lanes, not fake bottle certainty</h2>
+          </div>
+          <input id="pairing-filter" class="search-input" placeholder="Search foods, lanes, or mistakes to avoid..." />
+        </div>
+        <div class="two-col">
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Wine Style Lanes</h3>
+            </div>
+            <div id="pairing-lanes" class="stack"></div>
+          </div>
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Food Pairing Targets</h3>
+            </div>
+            <div id="pairing-targets" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="service">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Service Standards</p>
+            <h2>Workflow, pacing, and operational calm</h2>
+          </div>
+        </div>
+        <div id="service-standards" class="stack"></div>
+      </section>
+
+      <section class="view" data-view="etiquette">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">High-End Etiquette</p>
+            <h2>Presence without arrogance</h2>
+          </div>
+        </div>
+        <div id="etiquette-cards" class="card-grid"></div>
+      </section>
+
+      <section class="view" data-view="builder">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Perfect Night Builder</p>
+            <h2>Guide the guest journey after a few smart questions</h2>
+          </div>
+        </div>
+        <div class="builder-grid">
+          <form id="builder-form" class="panel glass stack">
+            <label>
+              <span>Dining intention</span>
+              <select name="intention">
+                <option value="mixed">A mix of seafood and steakhouse classics</option>
+                <option value="seafood">Seafood-forward</option>
+                <option value="steak">Steakhouse classics</option>
+              </select>
+            </label>
+            <label>
+              <span>Start style</span>
+              <select name="startStyle">
+                <option value="light">Lighter start</option>
+                <option value="indulgent">More indulgent</option>
+              </select>
+            </label>
+            <label>
+              <span>Wine help</span>
+              <select name="wine">
+                <option value="yes">Yes, pair through the meal</option>
+                <option value="no">No, keep wine guidance minimal</option>
+              </select>
+            </label>
+            <label>
+              <span>Occasion</span>
+              <select name="occasion">
+                <option value="date">Date night</option>
+                <option value="celebration">Celebration group</option>
+                <option value="business">Business dinner</option>
+                <option value="classic">Cautious / classic guest</option>
+                <option value="splurge">Luxury splurge guest</option>
+                <option value="mixedtable">Mixed table</option>
+              </select>
+            </label>
+            <label>
+              <span>Preferred main lane</span>
+              <select name="mainLane">
+                <option value="filet">Tender steak / filet lane</option>
+                <option value="strip">Classic strip / porterhouse lane</option>
+                <option value="rich">Ribeye family / rich steak lane</option>
+                <option value="fish">Fish main</option>
+                <option value="shellfish">Shellfish-heavy main</option>
+              </select>
+            </label>
+            <button class="primary-btn" type="submit">Build service path</button>
+          </form>
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Suggested guest journey</h3>
+            </div>
+            <div id="builder-result" class="builder-result muted">Use the questions to generate a clean recommendation path.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="quiz">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Quiz / Drill Mode</p>
+            <h2>Real floor judgment, not nonsense trivia</h2>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="panel glass stack">
+            <div class="panel-head">
+              <h3>Drill card</h3>
+              <button id="next-drill" class="ghost-btn">Next</button>
+            </div>
+            <div id="drill-card"></div>
+            <div id="drill-actions" class="stack"></div>
+          </div>
+          <div class="panel glass stack">
+            <div class="panel-head">
+              <h3>Flashcard rotation</h3>
+              <button id="flip-flashcard" class="ghost-btn">Flip</button>
+            </div>
+            <div id="flashcard" class="flashcard"></div>
+            <button id="next-flashcard" class="primary-btn secondary">Next flashcard</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="search">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Search Everything</p>
+            <h2>Menu, pairing, cuts, etiquette, and service terms</h2>
+          </div>
+        </div>
+        <div class="panel glass stack">
+          <input id="global-search" class="search-input large" placeholder="Search oysters, black pepper, strip, business dinner, peppercorn sauce..." />
+          <div id="search-results" class="stack"></div>
+        </div>
+      </section>
+
+      <section class="view" data-view="debrief">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Shift Debrief</p>
+            <h2>Log progress after service</h2>
+          </div>
+        </div>
+        <div class="builder-grid">
+          <form id="debrief-form" class="panel glass stack">
+            <label><span>Menu confidence /10</span><input name="menuConfidence" type="number" min="1" max="10" required /></label>
+            <label><span>Pairing confidence /10</span><input name="pairingConfidence" type="number" min="1" max="10" required /></label>
+            <label><span>Service confidence /10</span><input name="serviceConfidence" type="number" min="1" max="10" required /></label>
+            <label><span>Upsells attempted</span><input name="upsellsAttempted" type="number" min="0" required /></label>
+            <label><span>Upsells landed</span><input name="upsellsLanded" type="number" min="0" required /></label>
+            <label><span>Best moment</span><textarea name="bestMoment" rows="3" required></textarea></label>
+            <label><span>Biggest mistake</span><textarea name="biggestMistake" rows="3" required></textarea></label>
+            <label><span>Dish to study next</span><input name="dishToStudy" type="text" required /></label>
+            <label><span>Note to future self</span><textarea name="noteToFutureSelf" rows="4" required></textarea></label>
+            <button class="primary-btn" type="submit">Save debrief</button>
+          </form>
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Saved progress</h3>
+            </div>
+            <div id="debrief-list" class="stack"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav glass">
+      <button data-nav="dashboard" class="nav-btn active">Home</button>
+      <button data-nav="menu" class="nav-btn">Menu</button>
+      <button data-nav="steaks" class="nav-btn">Steaks</button>
+      <button data-nav="pairings" class="nav-btn">Pairings</button>
+      <button data-nav="service" class="nav-btn">Service</button>
+      <button data-nav="builder" class="nav-btn">Builder</button>
+      <button data-nav="quiz" class="nav-btn">Drills</button>
+      <button data-nav="search" class="nav-btn">Search</button>
+      <button data-nav="debrief" class="nav-btn">Debrief</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
